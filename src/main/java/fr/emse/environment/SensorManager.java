@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Manages environmental sensors and analyzes measurements.
+ * Detects abnormal temperature and humidity conditions.
  */
 public class SensorManager {
 
@@ -16,9 +17,18 @@ public class SensorManager {
     private static final double MAX_NORMAL_HUMIDITY = 70.0;
 
     /**
+     * Creates a sensor manager.
+     */
+    public SensorManager() {
+        // Default sensor manager constructor.
+    }
+
+    /**
      * Analyzes the readings from a sensor.
+     * Logs temperature and humidity values and reports abnormal conditions.
      *
      * @param sensor environmental sensor to analyze
+     * @throws IllegalArgumentException if the sensor is null
      */
     public void analyzeSensor(Sensor sensor) {
 
