@@ -1,0 +1,289 @@
+# Smart Environment Monitor
+
+A Java-based environmental monitoring application that analyzes temperature and humidity measurements from sensors, detects abnormal environmental conditions, and reports events using structured logging.
+
+## 1. Project Overview
+
+The Smart Environment Monitor is a small Java application developed to demonstrate object-oriented programming, sensor data validation, environmental threshold analysis, logging, automated testing, and static code analysis.
+
+The application processes environmental readings from multiple sensors and identifies potentially abnormal conditions.
+
+### Main Features
+
+- Monitor temperature and humidity measurements.
+- Validate sensor IDs and measurement ranges.
+- Detect high temperature conditions.
+- Detect high humidity conditions.
+- Generate application logs using SLF4J and Logback.
+- Handle invalid sensor data and null sensor references.
+- Perform automated unit testing with JUnit 5.
+- Enforce code quality using Checkstyle.
+- Automatically execute quality checks through Git pre-commit hooks.
+
+## 2. Technologies Used
+
+| Technology | Version / Purpose |
+|---|---|
+| Java | 21 |
+| Apache Maven | Build and dependency management |
+| SLF4J | 2.0.17 – Logging API |
+| Logback | 1.5.21 – Logging implementation |
+| JUnit Jupiter | 5.11.4 – Unit testing |
+| Maven Checkstyle Plugin | 3.6.0 – Static code analysis |
+| Maven Surefire Plugin | 3.5.2 – Test execution |
+| pre-commit | Automated Git hooks |
+
+## 3. Project Structure
+
+```text
+smart-environment-monitor/
+│
+├── config/
+│   └── checkstyle/
+│       └── checkstyle.xml
+│
+├── docs/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── fr/emse/environment/
+│   │   │       ├── Main.java
+│   │   │       ├── Sensor.java
+│   │   │       └── SensorManager.java
+│   │   │
+│   │   └── resources/
+│   │       └── logback.xml
+│   │
+│   └── test/
+│       └── java/
+│           └── fr/emse/environment/
+│               └── SensorTest.java
+│
+├── .gitignore
+├── .pre-commit-config.yaml
+├── LICENSE
+├── pom.xml
+└── README.md
+```
+
+## 4. Application Architecture
+
+The application consists of three main Java classes.
+
+### Main.java
+
+The application entry point.
+
+- Creates a SensorManager instance.
+- Initializes sample environmental sensors.
+- Sends sensor measurements for analysis.
+- Displays monitoring start and completion messages.
+
+### Sensor.java
+
+Represents an environmental sensor.
+
+It stores:
+- Sensor ID
+- Temperature in Celsius
+- Relative humidity in percentage
+
+It validates the following measurement ranges:
+
+| Measurement | Valid Range |
+|---|---|
+| Temperature | -50°C to 100°C |
+| Humidity | 0% to 100% |
+
+### SensorManager.java
+
+Responsible for analyzing sensor measurements.
+
+It applies the following thresholds:
+
+| Condition | Threshold | Action |
+|---|---|---|
+| Normal temperature | 30°C or below | No warning |
+| High temperature | Above 30°C | Warning log |
+| Normal humidity | 70% or below | No warning |
+| High humidity | Above 70% | Warning log |
+
+## 5. Prerequisites
+
+Before running the project, install:
+
+- JDK 21 or later
+- Apache Maven
+- Git
+
+Verify your installations:
+
+```bash
+java -version
+mvn -version
+git --version
+```
+
+## 6. Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project:
+
+```bash
+cd smart-environment-monitor
+```
+
+Build the project:
+
+```bash
+mvn clean compile
+```
+
+## 7. Running the Application
+
+Execute the application using the Maven Exec plugin:
+
+```bash
+mvn org.codehaus.mojo:exec-maven-plugin:3.5.0:java \
+-Dexec.mainClass=fr.emse.environment.Main
+```
+
+The application initializes three sample sensors and analyzes their temperature and humidity measurements.
+
+## 8. Running Unit Tests
+
+Execute the unit tests:
+
+```bash
+mvn test
+```
+
+Run the complete Maven verification lifecycle:
+
+```bash
+mvn clean verify
+```
+
+This executes the configured Checkstyle validation and unit tests.
+
+### Current Unit Test Coverage
+
+The `SensorTest` class contains five unit tests covering:
+
+1. Successful sensor creation with valid values.
+2. Rejection of temperatures below the minimum allowed value.
+3. Rejection of temperatures above the maximum allowed value.
+4. Rejection of humidity below the minimum allowed value.
+5. Rejection of humidity above the maximum allowed value.
+
+Run all tests with:
+
+```bash
+mvn test
+```
+
+## 9. Static Code Analysis
+
+The project uses the Maven Checkstyle Plugin to enforce coding standards.
+
+Checkstyle configuration:
+
+```text
+config/checkstyle/checkstyle.xml
+```
+
+Run static analysis:
+
+```bash
+mvn checkstyle:check
+```
+
+The build is configured to fail when Checkstyle validation reports errors.
+
+## 10. Logging
+
+The application uses:
+
+- SLF4J as its logging API.
+- Logback as its logging implementation.
+
+Logging configuration:
+
+```text
+src/main/resources/logback.xml
+```
+
+The SensorManager uses different logging levels:
+
+| Level | Purpose |
+|---|---|
+| TRACE | Analysis execution tracing |
+| DEBUG | Detailed sensor measurements |
+| INFO | Sensor processing information |
+| WARN | Abnormal temperature or humidity |
+| ERROR | Invalid sensor reference |
+
+## 11. Automatic Code Quality Checks
+
+The project uses pre-commit hooks to automatically execute quality checks before Git commits.
+
+Configuration:
+
+```text
+.pre-commit-config.yaml
+```
+
+Install the Git hook:
+
+```bash
+pre-commit install
+```
+
+Run all configured checks manually:
+
+```bash
+pre-commit run --all-files
+```
+
+The configured hooks include:
+
+1. Maven Checkstyle
+2. Maven Unit Tests
+
+These checks help prevent commits containing code that fails the configured quality checks.
+
+## 12. Git Workflow
+
+Stage changes:
+
+```bash
+git add .
+```
+
+Commit changes:
+
+```bash
+git commit -m "Describe your changes"
+```
+
+The pre-commit hooks automatically execute before the commit is created.
+
+## 13. Software License
+
+This project is distributed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
+
+## 14. Author
+
+Developed as part of an academic software engineering project.
+
+---
+
+**Smart Environment Monitor — Monitoring environmental conditions through Java, automated testing, and code quality tools.**
