@@ -1,0 +1,12 @@
+# Maven build output
+target/
+
+# Compiled Java files
+*.class
+
+# IDE files
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
