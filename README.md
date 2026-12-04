@@ -174,13 +174,14 @@ This executes the configured Checkstyle validation and unit tests.
 
 ### Current Unit Test Coverage
 
-The `SensorTest` class contains five unit tests covering:
+| Test class | Covers |
+|---|---|
+| `SensorTest` | construction with valid values; null / empty / blank ID rejected; invalid values rejected at construction; boundary values (-50, 100 for temperature, 0, 100 for humidity) accepted, values just outside rejected; `NaN` and infinity rejected; previous value kept when an update is rejected; rejected value shown in the exception message |
+| `SensorManagerTest` | no warning for normal readings and exactly on the thresholds (30 C, 70%); one WARN for high temperature, one for high humidity, two when both; INFO result (normal / abnormal); null sensor throws and logs ERROR; DEBUG and TRACE messages; several sensors analyzed independently |
+| `MainTest` | smoke test: the demo application runs end to end without failing |
 
-1. Successful sensor creation with valid values.
-2. Rejection of temperatures below the minimum allowed value.
-3. Rejection of temperatures above the maximum allowed value.
-4. Rejection of humidity below the minimum allowed value.
-5. Rejection of humidity above the maximum allowed value.
+`SensorManagerTest` checks the analysis behavior through the log events, captured
+with an in-memory Logback `ListAppender`.
 
 Run all tests with:
 

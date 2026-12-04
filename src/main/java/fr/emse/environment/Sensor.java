@@ -76,7 +76,8 @@ public class Sensor {
      * @throws IllegalArgumentException if temperature is outside -50 to 100
      */
     public void setTemperature(double temperature) {
-        if (temperature < MIN_TEMPERATURE || temperature > MAX_TEMPERATURE) {
+        if (Double.isNaN(temperature)
+                || temperature < MIN_TEMPERATURE || temperature > MAX_TEMPERATURE) {
             LOGGER.warn("Sensor {}: temperature {} C rejected (valid range {} to {})",
                     sensorId, temperature, MIN_TEMPERATURE, MAX_TEMPERATURE);
             throw new IllegalArgumentException("Invalid temperature: " + temperature);
@@ -92,7 +93,8 @@ public class Sensor {
      * @throws IllegalArgumentException if humidity is outside 0 to 100
      */
     public void setHumidity(double humidity) {
-        if (humidity < MIN_HUMIDITY || humidity > MAX_HUMIDITY) {
+        if (Double.isNaN(humidity)
+                || humidity < MIN_HUMIDITY || humidity > MAX_HUMIDITY) {
             LOGGER.warn("Sensor {}: humidity {}% rejected (valid range {} to {})",
                     sensorId, humidity, MIN_HUMIDITY, MAX_HUMIDITY);
             throw new IllegalArgumentException("Invalid humidity: " + humidity);
