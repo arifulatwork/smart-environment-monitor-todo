@@ -35,6 +35,8 @@ The application processes environmental readings from multiple sensors and ident
 
 ## 3. Project Structure
 
+> New here? Follow the step-by-step [tutorial](docs/tutorials/tutorial.md).
+
 ```text
 smart-environment-monitor/
 │
@@ -43,6 +45,8 @@ smart-environment-monitor/
 │       └── checkstyle.xml
 │
 ├── docs/
+│   └── tutorials/
+│       └── tutorial.md
 │
 ├── src/
 │   ├── main/
@@ -267,7 +271,7 @@ Generate the reference documentation (HTML):
 mvn javadoc:javadoc
 ```
 
-Then open `target/site/apidocs/index.html` in a browser.
+Then open `target/reports/apidocs/index.html` in a browser.
 
 The Javadoc plugin is configured in [`pom.xml`](pom.xml) with all doclint checks enabled
 and `failOnWarnings`, so incomplete or malformed documentation also fails the generation.
