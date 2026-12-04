@@ -62,11 +62,12 @@
                 <version>3.6.0</version>
 
                 <configuration>
-                    <configLocation>
-                        config/checkstyle/checkstyle.xml
-                    </configLocation>
+                    <configLocation>config/checkstyle/checkstyle.xml</configLocation>
+                    <includeTestSourceDirectory>true</includeTestSourceDirectory>
                     <consoleOutput>true</consoleOutput>
+                    <violationSeverity>error</violationSeverity>
                     <failsOnError>true</failsOnError>
+                    <failOnViolation>true</failOnViolation>
                 </configuration>
 
                 <executions>

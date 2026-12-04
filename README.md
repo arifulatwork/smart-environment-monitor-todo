@@ -190,21 +190,36 @@ mvn test
 
 ## 9. Static Code Analysis
 
-The project uses the Maven Checkstyle Plugin to enforce coding standards.
+The project uses **Checkstyle** (via the Maven Checkstyle Plugin) to enforce coding standards.
 
-Checkstyle configuration:
+- Tool configuration: [`config/checkstyle/checkstyle.xml`](config/checkstyle/checkstyle.xml)
+- Maven integration: the `maven-checkstyle-plugin` block in [`pom.xml`](pom.xml)
 
-```text
-config/checkstyle/checkstyle.xml
-```
+### Install
 
-Run static analysis:
+No separate installation is needed: Maven downloads Checkstyle automatically.
+You only need JDK 21+ and Apache Maven (see section 5).
+
+### Run
 
 ```bash
 mvn checkstyle:check
 ```
 
-The build is configured to fail when Checkstyle validation reports errors.
+The analysis also runs automatically during `mvn verify` / `mvn test` (bound to the
+`validate` phase) and on every commit through the pre-commit hook (section 11).
+The build **fails** if any rule is violated. Source and test code are both analyzed.
+
+### Rules enforced
+
+| Category | Examples |
+|---|---|
+| Imports | no star imports, no unused / redundant imports |
+| Naming | types, methods, constants, variables, parameters, packages |
+| Layout | whitespace, braces required, line length (100), no tabs, no trailing spaces |
+| Coding problems | final locals, no parameter reassignment, no inner assignments, utility classes not instantiable |
+| Documentation | Javadoc required on public types and methods |
+| Logging hygiene | `System.out` / `System.err` forbidden: use the SLF4J logger |
 
 ## 10. Logging
 
