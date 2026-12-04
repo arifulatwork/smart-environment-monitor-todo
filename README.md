@@ -130,7 +130,7 @@ git --version
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/arifulatwork/smart-environment-monitor-todo.git
 ```
 
 Navigate to the project:
@@ -254,7 +254,26 @@ Example output (console):
 10:42:01 ERROR f.e.environment.Main - Skipping SENSOR_04: invalid measurement (Invalid temperature: 150.0)
 ```
 
-## 11. Automatic Code Quality Checks
+## 11. Code Documentation and Reference Documentation
+
+All public classes and methods are documented with Javadoc comments (`@param`, `@return`,
+`@throws`), and the package is described in
+[`package-info.java`](src/main/java/fr/emse/environment/package-info.java).
+Checkstyle fails the build if a public type or method has no Javadoc (section 9).
+
+Generate the reference documentation (HTML):
+
+```bash
+mvn javadoc:javadoc
+```
+
+Then open `target/site/apidocs/index.html` in a browser.
+
+The Javadoc plugin is configured in [`pom.xml`](pom.xml) with all doclint checks enabled
+and `failOnWarnings`, so incomplete or malformed documentation also fails the generation.
+The generated HTML is not committed (`target/` is git-ignored).
+
+## 12. Automatic Code Quality Checks
 
 The project uses pre-commit hooks to automatically execute quality checks before Git commits.
 
@@ -283,7 +302,7 @@ The configured hooks include:
 
 These checks help prevent commits containing code that fails the configured quality checks.
 
-## 12. Git Workflow
+## 13. Git Workflow
 
 Stage changes:
 
@@ -299,13 +318,13 @@ git commit -m "Describe your changes"
 
 The pre-commit hooks automatically execute before the commit is created.
 
-## 13. Software License
+## 14. Software License
 
 This project is distributed under the MIT License.
 
 See the [LICENSE](LICENSE) file for details.
 
-## 14. Author
+## 15. Author
 
 Developed as part of an academic software engineering project.
 

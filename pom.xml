@@ -81,6 +81,20 @@
                 </executions>
             </plugin>
 
+            <!-- Reference documentation (Javadoc): mvn javadoc:javadoc -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.11.2</version>
+                <configuration>
+                    <doctitle>Smart Environment Monitor ${project.version} API</doctitle>
+                    <windowtitle>Smart Environment Monitor API</windowtitle>
+                    <doclint>all</doclint>
+                    <failOnWarnings>true</failOnWarnings>
+                    <quiet>true</quiet>
+                </configuration>
+            </plugin>
+
         </plugins>
     </build>
 
