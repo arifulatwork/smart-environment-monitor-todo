@@ -223,26 +223,35 @@ The build **fails** if any rule is violated. Source and test code are both analy
 
 ## 10. Logging
 
-The application uses:
+The application uses SLF4J (API) with Logback (implementation).
+Configuration: [`src/main/resources/logback.xml`](src/main/resources/logback.xml)
 
-- SLF4J as its logging API.
-- Logback as its logging implementation.
+- **Console**: INFO and above, short format.
+- **File** `logs/monitor.log`: every level enabled by `LOG_LEVEL` (default `DEBUG`), with
+  timestamp and thread, rotated daily or at 5 MB, 7 days kept. The `logs/` folder is git-ignored.
+- Change the verbosity without editing code: `java -DLOG_LEVEL=TRACE -jar ...`
+  (or `mvn exec:java -DLOG_LEVEL=TRACE ...`).
 
-Logging configuration:
+| Level | Where | What it reports |
+|---|---|---|
+| TRACE | `Sensor`, `SensorManager` | Fine-grained flow: each accepted measurement update, start of an analysis |
+| DEBUG | `Sensor`, `SensorManager` | Sensor created, raw readings being analyzed |
+| INFO | `Main`, `SensorManager` | Application start/end, analysis result per sensor (normal / abnormal) |
+| WARN | `Sensor`, `SensorManager` | High temperature or humidity (with threshold); rejected out-of-range value or blank ID |
+| ERROR | `Main`, `SensorManager` | Null sensor passed to the manager; sensor skipped because of invalid data (with stack trace) |
+
+Messages use SLF4J `{}` placeholders and always carry the sensor ID, the value and,
+where relevant, the threshold or valid range, so a log line is understandable on its own.
+
+Example output (console):
 
 ```text
-src/main/resources/logback.xml
+10:42:01 INFO  f.e.environment.Main - === SMART ENVIRONMENT MONITOR ===
+10:42:01 INFO  f.e.e.SensorManager - Analysis completed for sensor SENSOR_01: all readings normal
+10:42:01 WARN  f.e.e.SensorManager - High temperature detected on sensor SENSOR_02: 33.2 C (threshold 30.0 C)
+10:42:01 WARN  f.e.e.SensorManager - High humidity detected on sensor SENSOR_02: 78.0% (threshold 70.0%)
+10:42:01 ERROR f.e.environment.Main - Skipping SENSOR_04: invalid measurement (Invalid temperature: 150.0)
 ```
-
-The SensorManager uses different logging levels:
-
-| Level | Purpose |
-|---|---|
-| TRACE | Analysis execution tracing |
-| DEBUG | Detailed sensor measurements |
-| INFO | Sensor processing information |
-| WARN | Abnormal temperature or humidity |
-| ERROR | Invalid sensor reference |
 
 ## 11. Automatic Code Quality Checks
 

@@ -34,6 +34,13 @@ public final class Main {
         manager.analyzeSensor(sensor2);
         manager.analyzeSensor(sensor3);
 
+        try {
+            final Sensor faulty = new Sensor("SENSOR_04", 150.0, 50.0);
+            manager.analyzeSensor(faulty);
+        } catch (IllegalArgumentException e) {
+            LOGGER.error("Skipping SENSOR_04: invalid measurement ({})", e.getMessage(), e);
+        }
+
         LOGGER.info("=== MONITORING COMPLETED ===");
     }
 }

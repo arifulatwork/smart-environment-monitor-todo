@@ -30,37 +30,39 @@ public class SensorManager {
      * @param sensor environmental sensor to analyze
      * @throws IllegalArgumentException if the sensor is null
      */
-    public void analyzeSensor(Sensor sensor) {
-
-        LOGGER.trace("Starting sensor analysis");
+    public void analyzeSensor(final Sensor sensor) {
 
         if (sensor == null) {
             LOGGER.error("Cannot analyze a null sensor");
             throw new IllegalArgumentException("Sensor cannot be null");
         }
 
+        final String id = sensor.getSensorId();
         final double temperature = sensor.getTemperature();
         final double humidity = sensor.getHumidity();
 
-        LOGGER.debug("Sensor {} temperature: {}",
-                sensor.getSensorId(), temperature);
+        LOGGER.trace("Starting analysis of sensor {}", id);
+        LOGGER.debug("Sensor {} readings: temperature={} C, humidity={}%",
+                id, temperature, humidity);
 
-        LOGGER.debug("Sensor {} humidity: {}",
-                sensor.getSensorId(), humidity);
-
-        LOGGER.info("Processing sensor: {}", sensor.getSensorId());
+        boolean abnormal = false;
 
         if (temperature > MAX_NORMAL_TEMPERATURE) {
-            LOGGER.warn("High temperature detected on sensor {}: {} °C",
-                    sensor.getSensorId(), temperature);
+            abnormal = true;
+            LOGGER.warn("High temperature detected on sensor {}: {} C (threshold {} C)",
+                    id, temperature, MAX_NORMAL_TEMPERATURE);
         }
 
         if (humidity > MAX_NORMAL_HUMIDITY) {
-            LOGGER.warn("High humidity detected on sensor {}: {}%",
-                    sensor.getSensorId(), humidity);
+            abnormal = true;
+            LOGGER.warn("High humidity detected on sensor {}: {}% (threshold {}%)",
+                    id, humidity, MAX_NORMAL_HUMIDITY);
         }
 
-        LOGGER.info("Analysis completed for sensor {}",
-                sensor.getSensorId());
+        if (abnormal) {
+            LOGGER.info("Analysis completed for sensor {}: abnormal conditions found", id);
+        } else {
+            LOGGER.info("Analysis completed for sensor {}: all readings normal", id);
+        }
     }
 }
